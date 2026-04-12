@@ -10,11 +10,11 @@
     "frontend"
   ],
   "scripts": {
-    "dev:all": "concurrently --names 'backend,mcp,frontend,worker' --prefix-colors 'yellow,blue,green,magenta' 'make dev-backend' 'pnpm --filter mcp-server dev' 'pnpm --filter frontend dev' 'make dev-worker'",
-    "dev:backend": "make dev-backend",
-    "dev:mcp": "pnpm --filter mcp-server dev",
-    "dev:frontend": "pnpm --filter frontend dev",
-    "build": "pnpm --filter mcp-server build && pnpm --filter frontend build",
+    "dev:all": "node init && concurrently --names 'backend,mcp,frontend,worker' --prefix-colors 'yellow,blue,green,magenta' 'make dev-backend' 'pnpm --filter mcp-server dev' 'pnpm --filter frontend dev' 'make dev-worker'",
+    "dev:backend": "node init && make dev-backend",
+    "dev:mcp": "node init && pnpm --filter mcp-server dev",
+    "dev:frontend": "node init && pnpm --filter frontend dev",
+    "build": "node init && pnpm --filter mcp-server build && pnpm --filter frontend build",
     "test": "make test",
     "lint": "make lint",
     "format": "make format"
